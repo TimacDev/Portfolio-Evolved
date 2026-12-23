@@ -3,7 +3,7 @@ import { Reveal, RichText } from '../atoms';
 const content = {
   en: {
     num: "05", kicker: "Harbor", title: ["Drop anchor ", { em: "here." }],
-    intro: "If you're hiring, collaborating, or just want to talk surf and cafés — the harbor's open.",
+    intro: "If you're hiring, collaborating, or just want to talk about nature and coffee — the harbor's open.",
     channels: [
       { k: "Email",    v: "hello@tiagomachado.dev",    act: "Write →",   href: "mailto:hello@tiagomachado.dev" },
       { k: "Phone",    v: "+351 92x xxx xxx",          act: "Call →",    href: "tel:+351925516462" },
@@ -22,7 +22,7 @@ const content = {
   },
   pt: {
     num: "05", kicker: "Porto", title: ["Ancora ", { em: "aqui." }],
-    intro: "Se estás a recrutar, a colaborar, ou só queres falar de surf e cafés — o porto está aberto.",
+    intro: "Se estás a recrutar, a colaborar, ou só queres falar de natureza e cafés — o porto está aberto.",
     channels: [
       { k: "Email",    v: "hello@tiagomachado.dev",    act: "Escrever →", href: "mailto:hello@tiagomachado.dev" },
       { k: "Telefone", v: "+351 92x xxx xxx",          act: "Ligar →",    href: "tel:+351925516462" },
