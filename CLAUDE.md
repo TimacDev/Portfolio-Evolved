@@ -56,7 +56,7 @@ Files in `public/` are served under Vite's `base`, `/Portfolio-Evolved/`. In JSX
 ## Gotchas
 
 - **`node_modules` is tracked in git** despite being in `.gitignore`, including macOS arm64 binaries. Installing packages will show up as changes; don't stage them by accident.
-- **The Reefs filter stores its translated label.** Switching language leaves a label from the other language in state, so toggling with the default "All" selected leaves the project grid empty until a filter is clicked. Filtering also matches substrings of each project's translated `type`, so new types must contain the filter's wording.
+- **The Reefs filter is positional and matches text.** State holds an index into `filters`, so both languages must list filters in the same order, with "All" first. Filtering matches substrings of each project's translated `type`, so new types must contain the filter's wording.
 
 ## Unfinished parts
 

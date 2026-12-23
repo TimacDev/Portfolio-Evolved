@@ -26,12 +26,10 @@ const content = {
 
 export default function Reefs({ lang }) {
   const t = content[lang];
-  const [filter, setFilter] = useState(t.filters[0]);
-  const all = t.filters[0];
+  // Store the index, not the label, so the selection survives a language switch. 0 = "All".
+  const [filter, setFilter] = useState(0);
   const filtered = t.projects.filter(p =>
-    filter === all ||
-    (filter.toLowerCase().includes("progress") || filter.toLowerCase().includes("curso")) ? (filter === all ? true : p.type.toLowerCase().includes("progress") || p.type.toLowerCase().includes("curso")) :
-    p.type.toLowerCase().includes(filter.toLowerCase())
+    filter === 0 || p.type.toLowerCase().includes(t.filters[filter].toLowerCase())
   );
 
   return (
@@ -43,8 +41,8 @@ export default function Reefs({ lang }) {
             <h2><RichText tokens={t.title} /></h2>
           </div>
           <div className="reef-bar">
-            {t.filters.map(f => (
-              <button key={f} className={f === filter ? "on" : ""} onClick={() => setFilter(f)}>{f}</button>
+            {t.filters.map((f, i) => (
+              <button key={i} className={i === filter ? "on" : ""} onClick={() => setFilter(i)}>{f}</button>
             ))}
           </div>
         </div>
