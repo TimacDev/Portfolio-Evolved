@@ -651,11 +651,13 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
 
 .reefs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* auto-fill, not auto-fit: a filter that leaves one card must not stretch it across the row */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 18px;
 }
 
 .reef {
+  height: 100%;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 20px;
