@@ -29,9 +29,6 @@ const SECTION_META = {
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("lang") || "en");
   const [active, setActive] = useState("top"); // "top" is the hero, shown on the TM mark
-  const [tweaksOpen, setTweaksOpen] = useState(false);
-  const [accent, setAccent] = useState("ocean");
-  const [showWaterline, setShowWaterline] = useState(true);
 
   useEffect(() => { localStorage.setItem("lang", lang); }, [lang]);
 
@@ -80,34 +77,6 @@ export default function App() {
     window.scrollTo({ top: y, behavior: "smooth" });
   }
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (accent === "sun") {
-      root.style.setProperty("--ocean", "#c36a2a");
-      root.style.setProperty("--ocean-2", "#e3893c");
-      root.style.setProperty("--foam", "#f0d3a8");
-    } else if (accent === "forest") {
-      root.style.setProperty("--ocean", "#2d6a4f");
-      root.style.setProperty("--ocean-2", "#52a37c");
-      root.style.setProperty("--foam", "#cfe4d6");
-    } else {
-      root.style.setProperty("--ocean", "#1e5a7a");
-      root.style.setProperty("--ocean-2", "#2e7ea3");
-      root.style.setProperty("--foam", "#c6dfea");
-    }
-  }, [accent]);
-
-  useEffect(() => {
-    function onMsg(e) {
-      const d = e.data || {};
-      if (d.type === "__activate_edit_mode") setTweaksOpen(true);
-      if (d.type === "__deactivate_edit_mode") setTweaksOpen(false);
-    }
-    window.addEventListener("message", onMsg);
-    try { window.parent.postMessage({ type: "__edit_mode_available" }, "*"); } catch (e) {}
-    return () => window.removeEventListener("message", onMsg);
-  }, []);
-
   return (
     <>
       <nav className="topnav" aria-label="Primary">
@@ -142,7 +111,7 @@ export default function App() {
       <Hero lang={lang} />
 
       <div className="page">
-        {showWaterline && <Coastline sections={sections} active={active} onJump={jump} />}
+        <Coastline sections={sections} active={active} onJump={jump} />
         <main className="main">
           <Shore lang={lang} />
           <WaveDivider />
@@ -157,31 +126,6 @@ export default function App() {
       </div>
 
       <Footer lang={lang} />
-
-      {!tweaksOpen && (
-        <button className="tweaks-fab" style={{ display: "inline-flex" }} onClick={() => setTweaksOpen(true)}>
-          Tweaks
-        </button>
-      )}
-      <div className={"tweaks-panel" + (tweaksOpen ? " open" : "")}>
-        <h5>Tweaks <button onClick={() => setTweaksOpen(false)}>×</button></h5>
-        <label>Language
-          <select value={lang} onChange={e => setLang(e.target.value)}>
-            <option value="en">English</option>
-            <option value="pt">Português</option>
-          </select>
-        </label>
-        <label>Accent
-          <div className="swatches">
-            <button className={accent === "ocean"  ? "on" : ""} style={{ background: "#1e5a7a" }} onClick={() => setAccent("ocean")}  aria-label="Ocean" />
-            <button className={accent === "sun"    ? "on" : ""} style={{ background: "#d98a3d" }} onClick={() => setAccent("sun")}    aria-label="Sun" />
-            <button className={accent === "forest" ? "on" : ""} style={{ background: "#2d6a4f" }} onClick={() => setAccent("forest")} aria-label="Forest" />
-          </div>
-        </label>
-        <label>Coastline rail
-          <input type="checkbox" checked={showWaterline} onChange={e => setShowWaterline(e.target.checked)} />
-        </label>
-      </div>
     </>
   );
 }

@@ -17,8 +17,8 @@ Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`, No
 ## Architecture
 
 - `src/main.jsx` mounts `App` and imports the only stylesheet.
-- `src/app.jsx` holds global state (language, active section, accent, tweaks panel), the top nav and the section order.
-- `src/atoms.jsx` holds the shared pieces: `RichText`, `Reveal` (fade in on scroll), `WaveDivider`, `WaveMark`.
+- `src/app.jsx` holds global state (language, active section), the top nav and the section order.
+- `src/atoms.jsx` holds the shared pieces: `RichText`, `Reveal` (fade in on scroll), `Waves` (the hero's bottom edge and, through `WaveDivider`, the section dividers), `WaveMark`.
 - `src/components/Coastline.jsx` is the side rail whose "water" rises with scroll progress. Hidden at 900px and below.
 - `src/sections/` has one component per section. Each receives only `lang`.
 
@@ -47,8 +47,9 @@ To add a section: create the component with `className="sec"` and a matching `id
 ### Styling
 
 - Everything is in `src/styles.css`, grouped by section under comment banners. Class names are global.
-- Use the color variables in `:root`. The accent switcher overrides `--ocean`, `--ocean-2` and `--foam` at runtime, so hardcoded blues won't follow it. The default ocean values are duplicated in `app.jsx`.
+- Use the color variables in `:root`.
 - Fonts load from Google Fonts in `index.html`: Bricolage Grotesque (display), Instrument Sans (body), JetBrains Mono (labels).
+- The hero title is placed so it stays below the houses in `baleal_drone.jpg`, which end at about 50% of the hero's height. Check that again if the title or photo changes.
 - `.foot` is used both by the page footer (`footer.foot`) and by project cards (`.reef .foot`). Keep those selectors scoped.
 
 ### Assets
@@ -66,4 +67,3 @@ Files in `public/` are served under Vite's `base`, `/Portfolio-Evolved/`. In JSX
 - The "CV ↓" nav button has no action.
 - The LinkedIn link in `Harbor.jsx` is `#`.
 - Project thumbnails are CSS gradients with a made-up filename label, not images.
-- The Tweaks button and panel, including its `postMessage` edit-mode hooks, are visible to every visitor.

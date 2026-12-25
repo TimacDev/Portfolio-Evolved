@@ -5,7 +5,7 @@ const content = {
   en: {
     num: "01", kicker: "Shore", title: ["Hello — I'm Tiago. ", { em: "Nice of you to drop by." }],
     lede: [
-      "I'm a front-end developer from ", { hl: "Peniche" },
+      "I'm a web developer from ", { hl: "Peniche" },
       ", a small peninsula on Portugal's west coast where the Atlantic does the talking. ",
       "Three degrees in, ", { em: "people are still the thing" },
       " — I just build for them with code now."
@@ -13,15 +13,15 @@ const content = {
     facts: [
       ["Based", "Peniche, PT — ", { pin: "39.38°N" }],
       ["Fuels", "Coffee · curiosity · salt air"],
-      ["Open to", "Junior / trainee front-end roles"],
+      ["Open to", "Junior / trainee web developer roles"],
       ["Speaks", "Portuguese · English · a bit of the sea"]
     ],
-    avatar: { name: "Tiago Machado", role: "Front-end developer", status: "Available" }
+    avatar: { name: "Tiago Machado", role: "Web developer", status: "Available" }
   },
   pt: {
     num: "01", kicker: "Costa", title: ["Olá — sou o Tiago. ", { em: "Obrigado pela visita." }],
     lede: [
-      "Sou front-end developer de ", { hl: "Peniche" },
+      "Sou Web Developer de ", { hl: "Peniche" },
       ", uma pequena península na costa oeste de Portugal onde o Atlântico manda. ",
       "Três formações depois, ", { em: "as pessoas continuam a ser o ponto" },
       " — só que agora construo para elas com código."
@@ -29,10 +29,10 @@ const content = {
     facts: [
       ["Aqui", "Peniche, PT — ", { pin: "39.38°N" }],
       ["Alimento", "Café · curiosidade · maresia"],
-      ["À procura", "Roles júnior / trainee em front-end"],
+      ["À procura", "Roles júnior / trainee de Web Developer"],
       ["Fala", "Português · Inglês · um bocado de mar"]
     ],
-    avatar: { name: "Tiago Machado", role: "Front-end developer", status: "Disponível" }
+    avatar: { name: "Tiago Machado", role: "Web Developer", status: "Disponível" }
   }
 };
 

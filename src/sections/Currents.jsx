@@ -6,7 +6,7 @@ const content = {
     stops: [
       { when: "2016 — 2019", title: "Anthropology",    where: "ISCTE-IUL · BA",       text: "Learning how people build meaning. Fieldwork, writing, listening carefully." },
       { when: "2019 — 2021", title: "Police Sciences", where: "ISCPSI · Post-grad",    text: "Criminology, investigation, systems thinking. Detail-work under pressure." },
-      { when: "2025 → now",  title: "Front-end Dev",   where: "UpSkill · JavaScript", text: "Building interfaces for people. Same job — different tools.", now: true }
+      { when: "2025 → now",  title: "Web Developer",   where: "UpSkill · JavaScript", text: "Building interfaces for people. Same job — different tools.", now: true }
     ],
     thread: "The thread through all of it is ",
     threadEm: "people",
@@ -17,7 +17,7 @@ const content = {
     stops: [
       { when: "2016 — 2019",  title: "Antropologia",      where: "ISCTE-IUL · Lic.",     text: "Como as pessoas constroem sentido. Trabalho de campo, escrita, ouvir com atenção." },
       { when: "2019 — 2021",  title: "Ciências Policiais", where: "ISCPSI · Pós-grad",    text: "Criminologia, investigação, pensamento sistémico. Atenção ao detalhe sob pressão." },
-      { when: "2025 → agora", title: "Front-end Dev",      where: "UpSkill · JavaScript", text: "A construir interfaces para pessoas. Mesmo trabalho, ferramentas diferentes.", now: true }
+      { when: "2025 → agora", title: "Web Developer",      where: "UpSkill · JavaScript", text: "A construir interfaces para pessoas. Mesmo trabalho, ferramentas diferentes.", now: true }
     ],
     thread: "O fio por trás de tudo são ",
     threadEm: "as pessoas",

@@ -1,21 +1,19 @@
 import { useRef, useEffect, Fragment } from 'react';
-import { RichText } from '../atoms';
+import { RichText, Waves } from '../atoms';
 
 const content = {
   en: {
     eyebrow: ["Baleal · Peniche, PT", "39.38°N · 9.38°W", "Portfolio · 2026"],
     title: ["Curious by nature, coder by ", { em: "choice" }, "."],
     name: "Tiago Machado",
-    sub: "Front-end developer · based where the Atlantic breaks.",
-    chips: ["React", "Learning out loud", "Open to work"],
+    sub: "Web developer · based where the Atlantic breaks.",
     cue: "Scroll"
   },
   pt: {
     eyebrow: ["Baleal · Peniche, PT", "39.38°N · 9.38°W", "Portefólio · 2026"],
     title: ["Curioso por natureza, developer por ", { em: "escolha" }, "."],
     name: "Tiago Machado",
-    sub: "Front-end developer · onde o Atlântico rebenta.",
-    chips: ["React", "A aprender", "Disponível"],
+    sub: "Web Developer · onde o Atlântico rebenta.",
     cue: "Scroll"
   }
 };
@@ -68,18 +66,10 @@ export default function Hero({ lang }) {
             {t.cue}
             <div className="line" />
           </div>
-          <div className="right">
-            <div className="chips">
-              {t.chips.map((c, i) => <span key={i} className="chip">{c}</span>)}
-            </div>
-          </div>
         </div>
       </div>
 
-      <svg className="wave-out" viewBox="0 0 1200 80" preserveAspectRatio="none">
-        <path fill="var(--paper)" opacity="0.5" d="M0 40 C 200 10, 400 70, 600 40 S 1000 10, 1200 40 L1200 80 L0 80 Z"/>
-        <path fill="var(--paper)" d="M0 60 C 200 30, 400 90, 600 60 S 1000 30, 1200 60 L1200 80 L0 80 Z"/>
-      </svg>
+      <Waves className="wave-out" color="var(--paper)" />
     </header>
   );
 }

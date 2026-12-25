@@ -15,13 +15,18 @@ export function RichText({ tokens }) {
   );
 }
 
-export function WaveDivider({ color = "var(--foam)", height = 40 }) {
+// The two layered waves shared by the hero's bottom edge and the section dividers.
+export function Waves({ className, color }) {
   return (
-    <svg className="wave-div" viewBox="0 0 1200 40" preserveAspectRatio="none" style={{ height, color }}>
-      <path fill="currentColor" opacity="0.55" d="M0 20 C 60 6, 120 34, 180 20 S 300 6, 360 20 S 480 34, 540 20 S 660 6, 720 20 S 840 34, 900 20 S 1020 6, 1080 20 S 1200 34, 1200 20 L1200 40 L0 40 Z"/>
-      <path fill="currentColor" d="M0 28 C 60 18, 120 38, 180 28 S 300 18, 360 28 S 480 38, 540 28 S 660 18, 720 28 S 840 38, 900 28 S 1020 18, 1080 28 S 1200 38, 1200 28 L1200 40 L0 40 Z"/>
+    <svg className={className} viewBox="0 16 1200 64" preserveAspectRatio="none" style={{ color }} aria-hidden="true">
+      <path fill="currentColor" opacity="0.5" d="M0 40 C 200 10, 400 70, 600 40 S 1000 10, 1200 40 L1200 80 L0 80 Z"/>
+      <path fill="currentColor" d="M0 60 C 200 30, 400 90, 600 60 S 1000 30, 1200 60 L1200 80 L0 80 Z"/>
     </svg>
   );
+}
+
+export function WaveDivider({ color = "var(--foam)" }) {
+  return <Waves className="wave-div" color={color} />;
 }
 
 // `instant` skips the fade, for content that comes back after its first appearance.

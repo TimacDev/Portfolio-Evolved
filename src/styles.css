@@ -198,7 +198,7 @@ button { font-family: inherit; cursor: pointer; }
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 96px 6vw 40px;
+  padding: 96px 6vw 74px; /* the bottom clears the crest of .wave-out */
 }
 
 .hero-eyebrow {
@@ -215,13 +215,16 @@ button { font-family: inherit; cursor: pointer; }
 .hero-eyebrow .divider { width: 32px; height: 1px; background: rgba(255,255,255,.5); }
 
 .hero-title {
-  align-self: center;
+  /* Sits in the lower half: the houses in the photo end at about 50% of the hero's height. */
+  align-self: end;
+  margin: 0 0 clamp(16px, 6vh, 72px);
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 500;
-  font-size: clamp(64px, 9vw, 148px);
+  font-size: clamp(60px, min(8.2vw, 14vh), 136px);
   line-height: 0.92;
   letter-spacing: -0.035em;
-  max-width: 14ch;
+  max-width: 16ch;
+  text-wrap: balance;
   text-shadow: 0 4px 40px rgba(0,0,0,.35);
 }
 .hero-title em {
@@ -268,17 +271,9 @@ button { font-family: inherit; cursor: pointer; }
   0%,100% { transform: scaleY(0.4); transform-origin: top; opacity: .4; }
   50%     { transform: scaleY(1); transform-origin: top; opacity: 1; }
 }
-.hero-meta .right { text-align: right; }
-.hero-meta .right .chips {
-  display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;
-}
-.hero-meta .right .chip {
-  padding: 4px 10px;
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 999px;
-  font-size: 12px;
-  background: rgba(255,255,255,.08);
-  backdrop-filter: blur(8px);
+@media (max-width: 640px) {
+  .hero-title { font-size: min(14.5vw, 7.4vh); }
+  .hero-meta { grid-template-columns: 1fr auto; }
 }
 
 /* bottom wave into sand */
@@ -286,7 +281,7 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   bottom: -1px; left: 0;
   width: 100%; /* an svg ignores left + right and would stay 1200px wide */
-  height: 80px;
+  height: 64px;
   pointer-events: none;
   z-index: 2;
 }
@@ -949,70 +944,10 @@ footer.foot .big {
 .wave-div {
   display: block;
   width: 100%;
-  height: 40px;
-  color: var(--foam);
+  height: 64px;
   margin: 0;
 }
 
 /* =========== Reveal animation =========== */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: translateY(0); }
-
-/* =========== Tweaks panel =========== */
-.tweaks-fab {
-  position: fixed;
-  bottom: 18px; right: 18px;
-  z-index: 60;
-  background: var(--ink);
-  color: var(--paper);
-  border: 0;
-  border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 13px;
-  box-shadow: 0 10px 24px -8px rgba(26,26,26,.4);
-  display: none;
-}
-.tweaks-panel {
-  position: fixed;
-  bottom: 18px; right: 18px;
-  z-index: 60;
-  width: 280px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: 0 20px 48px -16px rgba(26,26,26,.3);
-  display: none;
-}
-.tweaks-panel.open { display: block; }
-.tweaks-panel h5 {
-  margin: 0 0 10px;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.tweaks-panel h5 button { background: transparent; border: 0; font-size: 18px; color: var(--ink-3); }
-.tweaks-panel label {
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--ink-2);
-  margin: 10px 0;
-}
-.tweaks-panel select, .tweaks-panel input {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 4px 8px;
-  background: var(--paper);
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 12px;
-}
-.swatches { display: flex; gap: 6px; }
-.swatches button {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 2px solid var(--line);
-  cursor: pointer;
-  padding: 0;
-}
-.swatches button.on { border-color: var(--ink); transform: scale(1.1); }
