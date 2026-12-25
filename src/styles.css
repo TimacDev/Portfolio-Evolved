@@ -67,7 +67,14 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 700;
   font-size: 16px;
   letter-spacing: -0.01em;
-  margin-right: 6px;
+  padding: 4px 10px;
+  margin: 0 -4px 0 -10px; /* cancels the padding, so the hover pill doesn't shift the nav */
+  border-radius: 999px;
+  transition: background .2s;
+}
+/* Only where there's a real pointer: on touch, hover would stick after a tap */
+@media (hover: hover) {
+  .topnav .brand:hover { background: var(--line); }
 }
 .topnav .brand .dot {
   display: inline-block;
@@ -91,7 +98,7 @@ button { font-family: inherit; cursor: pointer; }
 /* Phones: span the screen and let the section links scroll sideways, so TM, language and CV stay reachable */
 @media (max-width: 640px) {
   .topnav { left: 10px; right: 10px; width: auto; transform: none; gap: 8px; padding-left: 14px; }
-  .topnav .brand { margin-right: 0; white-space: nowrap; }
+  .topnav .brand { padding: 4px 8px; margin: 0 -8px; white-space: nowrap; }
   .topnav .links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .topnav .links::-webkit-scrollbar { display: none; }
   .topnav .links a { padding: 6px 10px; }
