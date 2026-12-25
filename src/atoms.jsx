@@ -24,7 +24,8 @@ export function WaveDivider({ color = "var(--foam)", height = 40 }) {
   );
 }
 
-export function Reveal({ children, delay = 0 }) {
+// `instant` skips the fade, for content that comes back after its first appearance.
+export function Reveal({ children, delay = 0, instant = false }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -37,7 +38,7 @@ export function Reveal({ children, delay = 0 }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={"reveal" + (shown ? " in" : "")} style={{ transitionDelay: delay + "ms" }}>
+    <div ref={ref} className={"reveal" + (shown || instant ? " in" : "")} style={{ transitionDelay: delay + "ms" }}>
       {children}
     </div>
   );

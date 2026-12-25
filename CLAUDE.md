@@ -56,13 +56,13 @@ Files in `public/` are served under Vite's `base`, `/Portfolio-Evolved/`. In JSX
 ## Gotchas
 
 - **`node_modules` is tracked in git** despite being in `.gitignore`, including macOS arm64 binaries. Installing packages will show up as changes; don't stage them by accident.
-- **The Reefs filter is positional and matches text.** State holds an index into `filters`, so both languages must list filters in the same order, with "All" first. Filtering matches substrings of each project's translated `type`, so new types must contain the filter's wording.
+- **The Reefs filter is positional and matches text.** State holds an index into `filters`, so both languages must list filters in the same order, with "All" first. Filtering matches substrings of each project's translated `type`, so new types must contain the filter's wording. The grid renders `shown`, not the filter result directly: it lags behind while cards wipe out. `WIPE_MS` must match the `.reef-cell.leaving` duration in `styles.css`.
 
 ## Unfinished parts
 
 - The contact form sends nothing: `onSubmit` in `Harbor.jsx` only shows an English `alert`.
 - The "CV ↓" nav button has no action.
-- The LinkedIn link in `Harbor.jsx` and the "This Portfolio" link in `Reefs.jsx` are `#`.
+- The LinkedIn link in `Harbor.jsx` is `#`.
 - Project thumbnails are CSS gradients with a made-up filename label, not images.
 - The top nav has no small-screen styles.
 - The Tweaks button and panel, including its `postMessage` edit-mode hooks, are visible to every visitor.

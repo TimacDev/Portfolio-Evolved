@@ -101,7 +101,14 @@ export default function App() {
   return (
     <>
       <nav className="topnav" aria-label="Primary">
-        <span className="brand">TM<span className="dot" /></span>
+        <a
+          className="brand"
+          href="#top"
+          aria-label={lang === "en" ? "TM, back to top" : "TM, voltar ao topo"}
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+        >
+          TM<span className="dot" />
+        </a>
         <div className="links">
           {sections.map(s => (
             <a key={s.id} href={"#" + s.id} className={active === s.id ? "active" : ""} onClick={(e) => { e.preventDefault(); jump(s.id); }}>

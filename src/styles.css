@@ -656,6 +656,33 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
   gap: 18px;
 }
 
+/* Filter changes: cards wipe out left to right and come back right to left.
+   The mask lives in the keyframes so it never clips the hover shadow at rest. */
+.reef-cell { display: grid; grid-template-columns: minmax(0, 1fr); }
+.reef-cell.leaving { animation: reef-wipe-out .45s ease-in-out forwards; pointer-events: none; }
+.reef-cell.returning { animation: reef-wipe-in .45s ease-in-out .25s backwards; }
+@keyframes reef-wipe-out {
+  from, to {
+    mask-image: linear-gradient(to right, transparent 40%, #000 60%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+  }
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
+@keyframes reef-wipe-in {
+  from, to {
+    mask-image: linear-gradient(to right, transparent 40%, #000 60%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+  }
+  from { mask-position: 0 0; }
+  to { mask-position: 100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reef-cell.leaving, .reef-cell.returning { animation: none; }
+}
+
 .reef {
   height: 100%;
   background: var(--paper);
