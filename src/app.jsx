@@ -28,7 +28,7 @@ const SECTION_META = {
 
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("lang") || "en");
-  const [active, setActive] = useState("shore");
+  const [active, setActive] = useState("top"); // "top" is the hero, shown on the TM mark
   const [tweaksOpen, setTweaksOpen] = useState(false);
   const [accent, setAccent] = useState("ocean");
   const [showWaterline, setShowWaterline] = useState(true);
@@ -36,6 +36,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem("lang", lang); }, [lang]);
 
   const sections = SECTION_META[lang];
+  const otherSections = SECTION_META[lang === "en" ? "pt" : "en"];
 
   useEffect(() => {
     const targets = sections.map(s => document.getElementById(s.id)).filter(Boolean);
@@ -44,7 +45,7 @@ export default function App() {
     function update() {
       raf = 0;
       const threshold = 100;
-      let current = targets[0].id;
+      let current = "top";
       for (const el of targets) {
         if (el.getBoundingClientRect().top <= threshold) current = el.id;
         else break;
@@ -67,7 +68,7 @@ export default function App() {
   const navLinks = useRef(null);
   useEffect(() => {
     const box = navLinks.current, link = box.querySelector(".active");
-    if (!link) return;
+    if (!link) { box.scrollTo({ left: 0, behavior: "smooth" }); return; }
     const offset = link.getBoundingClientRect().left - box.getBoundingClientRect().left;
     box.scrollTo({ left: box.scrollLeft + offset - (box.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
   }, [active, lang]);
@@ -111,7 +112,7 @@ export default function App() {
     <>
       <nav className="topnav" aria-label="Primary">
         <a
-          className="brand"
+          className={"brand" + (active === "top" ? " active" : "")}
           href="#top"
           aria-label={lang === "en" ? "TM, back to top" : "TM, voltar ao topo"}
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
@@ -119,8 +120,8 @@ export default function App() {
           TM<span className="dot" />
         </a>
         <div className="links" ref={navLinks}>
-          {sections.map(s => (
-            <a key={s.id} href={"#" + s.id} className={active === s.id ? "active" : ""} onClick={(e) => { e.preventDefault(); jump(s.id); }}>
+          {sections.map((s, i) => (
+            <a key={s.id} href={"#" + s.id} data-other={otherSections[i].kicker} className={active === s.id ? "active" : ""} onClick={(e) => { e.preventDefault(); jump(s.id); }}>
               {s.kicker}
             </a>
           ))}

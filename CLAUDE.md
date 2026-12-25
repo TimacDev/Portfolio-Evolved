@@ -38,7 +38,9 @@ Not every field goes through `RichText`; many are rendered as plain strings, so 
 
 ### Navigation
 
-Section `id`s (`shore`, `tides`, `currents`, `reefs`, `harbor`) link `SECTION_META`, the `<section id>` elements, the scroll tracking in `App` and `Coastline`. `SECTION_META` must be in page order: active-section tracking stops at the first section below the threshold.
+Section `id`s (`shore`, `tides`, `currents`, `reefs`, `harbor`) link `SECTION_META`, the `<section id>` elements, the scroll tracking in `App` and `Coastline`. `SECTION_META` must be in page order: active-section tracking stops at the first section below the threshold. Above the first section `active` is `"top"`, which highlights the TM mark.
+
+Each nav link carries the other language's label in `data-other`, rendered hidden by CSS so the nav is the same width in both languages.
 
 To add a section: create the component with `className="sec"` and a matching `id`, add it to `SECTION_META` in both languages, and render it in `App` with a `WaveDivider`.
 

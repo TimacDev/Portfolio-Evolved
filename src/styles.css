@@ -67,15 +67,16 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 700;
   font-size: 16px;
   letter-spacing: -0.01em;
-  padding: 4px 10px;
-  margin: 0 -4px 0 -10px; /* cancels the padding, so the hover pill doesn't shift the nav */
+  padding: 4.5px 10px;
+  margin: 0 -4px 0 -10px; /* cancels the padding, so the pill doesn't shift the nav */
   border-radius: 999px;
-  transition: background .2s;
+  transition: background .2s, color .2s;
 }
 /* Only where there's a real pointer: on touch, hover would stick after a tap */
 @media (hover: hover) {
   .topnav .brand:hover { background: var(--line); }
 }
+.topnav .brand.active { background: var(--ink); color: var(--paper); }
 .topnav .brand .dot {
   display: inline-block;
   width: 6px; height: 6px; border-radius: 50%;
@@ -88,20 +89,24 @@ button { font-family: inherit; cursor: pointer; }
   gap: 2px;
 }
 .topnav .links a {
+  display: grid;
+  justify-items: center;
   padding: 6px 12px;
   border-radius: 999px;
   color: var(--ink-2);
   transition: background .2s, color .2s;
 }
+/* Hidden copy of the other language's label: each link is as wide as the longer one, so EN and PT match */
+.topnav .links a::after { content: attr(data-other); height: 0; overflow: hidden; visibility: hidden; }
 .topnav .links a:hover { background: var(--sand-2); color: var(--ink); }
 .topnav .links a.active { background: var(--ink); color: var(--paper); }
 /* Phones: span the screen and let the section links scroll sideways, so TM, language and CV stay reachable */
 @media (max-width: 640px) {
   .topnav { left: 10px; right: 10px; width: auto; transform: none; gap: 8px; padding-left: 14px; }
-  .topnav .brand { padding: 4px 8px; margin: 0 -8px; white-space: nowrap; }
+  .topnav .brand { padding: 4.5px 8px; margin: 0 -8px; white-space: nowrap; }
   .topnav .links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .topnav .links::-webkit-scrollbar { display: none; }
-  .topnav .links a { padding: 6px 10px; }
+  .topnav .links a { padding: 6px 10px; flex-shrink: 0; }
   .topnav .lang, .topnav .cta { flex-shrink: 0; }
 }
 
