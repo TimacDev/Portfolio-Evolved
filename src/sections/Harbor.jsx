@@ -6,7 +6,7 @@ const content = {
     intro: "If you're hiring, collaborating, or just want to talk about nature and coffee — the harbor's open.",
     channels: [
       { k: "Email",    v: "hello@tiagomachado.dev",    act: "Write →",   href: "mailto:hello@tiagomachado.dev" },
-      { k: "Phone",    v: "+351 92x xxx xxx",          act: "Call →",    href: "tel:+351925516462" },
+      { k: "Phone",    v: "+351 92x xxx xxx",          act: "Call →",    href: "tel:+351xxxXXXxxx" },
       { k: "GitHub",   v: "github.com/TimacDev",       act: "Visit →",   href: "https://github.com/TimacDev" },
       { k: "LinkedIn", v: "in/tiagomachado",           act: "Connect →", href: "#" }
     ],
