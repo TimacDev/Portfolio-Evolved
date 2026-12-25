@@ -47,6 +47,7 @@ button { font-family: inherit; cursor: pointer; }
   position: fixed;
   top: 18px;
   left: 50%;
+  width: max-content; /* left: 50% would otherwise cap it at half the screen and wrap its content */
   transform: translateX(-50%);
   z-index: 50;
   display: flex;
@@ -87,6 +88,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 .topnav .links a:hover { background: var(--sand-2); color: var(--ink); }
 .topnav .links a.active { background: var(--ink); color: var(--paper); }
+/* Phones: span the screen and let the section links scroll sideways, so TM, language and CV stay reachable */
+@media (max-width: 640px) {
+  .topnav { left: 10px; right: 10px; width: auto; transform: none; gap: 8px; padding-left: 14px; }
+  .topnav .brand { margin-right: 0; white-space: nowrap; }
+  .topnav .links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topnav .links::-webkit-scrollbar { display: none; }
+  .topnav .links a { padding: 6px 10px; }
+  .topnav .lang, .topnav .cta { flex-shrink: 0; }
+}
 
 .lang {
   position: relative;
@@ -262,7 +272,8 @@ button { font-family: inherit; cursor: pointer; }
 /* bottom wave into sand */
 .hero .wave-out {
   position: absolute;
-  bottom: -1px; left: 0; right: 0;
+  bottom: -1px; left: 0;
+  width: 100%; /* an svg ignores left + right and would stay 1200px wide */
   height: 80px;
   pointer-events: none;
   z-index: 2;
@@ -769,11 +780,11 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
 /* Harbor — contact */
 .harbor {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); /* minmax(0): lets columns shrink to fit */
   gap: 36px;
   align-items: start;
 }
-@media (max-width: 900px) { .harbor { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .harbor { grid-template-columns: minmax(0, 1fr); } }
 
 .harbor-intro .big {
   font-family: "Bricolage Grotesque", sans-serif;
@@ -793,7 +804,7 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
 }
 .channel {
   display: grid;
-  grid-template-columns: 110px 1fr auto;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
   align-items: center;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
@@ -801,8 +812,9 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
   transition: padding .25s;
 }
 .channel:hover { padding-left: 10px; }
+@media (max-width: 1200px) { .channel { grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 8px; } }
 .channel .k { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.channel .v { color: var(--ink); }
+.channel .v { color: var(--ink); overflow-wrap: anywhere; }
 .channel .act { color: var(--ink-3); transition: color .2s; }
 .channel:hover .act { color: var(--sun); }
 
@@ -851,7 +863,7 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
   font-size: 22px;
   font-weight: 600;
 }
-.form-card .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-card .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .form-card label {
   display: flex; flex-direction: column; gap: 6px;
   font-family: "JetBrains Mono", monospace;
@@ -861,6 +873,7 @@ section.sec:first-child { border-top: 0; padding-top: 10px; }
   color: rgba(250,246,236,.6);
 }
 .form-card input, .form-card select, .form-card textarea {
+  width: 100%;
   background: rgba(250,246,236,.08);
   border: 1px solid rgba(250,246,236,.15);
   border-radius: 10px;

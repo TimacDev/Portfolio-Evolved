@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Coastline from './components/Coastline';
 import { WaveDivider } from './atoms';
 import Hero from './sections/Hero';
@@ -63,6 +63,15 @@ export default function App() {
     };
   }, [lang]);
 
+  // On phones the nav links scroll sideways: keep the active one in view.
+  const navLinks = useRef(null);
+  useEffect(() => {
+    const box = navLinks.current, link = box.querySelector(".active");
+    if (!link) return;
+    const offset = link.getBoundingClientRect().left - box.getBoundingClientRect().left;
+    box.scrollTo({ left: box.scrollLeft + offset - (box.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+  }, [active, lang]);
+
   function jump(id) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -109,7 +118,7 @@ export default function App() {
         >
           TM<span className="dot" />
         </a>
-        <div className="links">
+        <div className="links" ref={navLinks}>
           {sections.map(s => (
             <a key={s.id} href={"#" + s.id} className={active === s.id ? "active" : ""} onClick={(e) => { e.preventDefault(); jump(s.id); }}>
               {s.kicker}

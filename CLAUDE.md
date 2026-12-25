@@ -64,5 +64,4 @@ Files in `public/` are served under Vite's `base`, `/Portfolio-Evolved/`. In JSX
 - The "CV ↓" nav button has no action.
 - The LinkedIn link in `Harbor.jsx` is `#`.
 - Project thumbnails are CSS gradients with a made-up filename label, not images.
-- The top nav has no small-screen styles.
 - The Tweaks button and panel, including its `postMessage` edit-mode hooks, are visible to every visitor.
